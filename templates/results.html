@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screening Results</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gaugeJS/dist/gauge.min.js"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background-color: #eef2f3;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .resume-card {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .resume-card h2 {
+            margin: 0;
+            color: #007bff;
+        }
+
+        .missing-skills {
+            color: red;
+            font-weight: bold;
+        }
+
+        .no-missing {
+            color: green;
+            font-weight: bold;
+        }
+
+        .gauge-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 12px 20px;
+            font-size: 16px;
+            color: white;
+            background-color: #007BFF;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+
+        .back-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Resume Screening Results for {{ career }}</h1>
+
+        {% for result in results %}
+        <div class="resume-card">
+            <h2>{{ result.filename }}</h2>
+            <p><strong>Match Score: {{ result.score }}/10</strong></p>
+
+            <!-- Speedometer Gauge -->
+            <div class="gauge-container">
+                <canvas id="gauge{{ loop.index }}" width="200" height="100"></canvas>
+            </div>
+
+            <p><strong>Missing Skills:</strong> 
+                {% if result.missing_skills %}
+                    <span class="missing-skills">{{ ", ".join(result.missing_skills) }}</span>
+                {% else %}
+                    <span class="no-missing">None </span>
+                {% endif %}
+            </p>
+        </div>
+        {% endfor %}
+
+        <a href="/upload" class="back-button">Upload More Resumes</a>
+    </div>
+
+    <script>
+        function drawGauge(canvasId, score) {
+            var opts = {
+                angle: 0, 
+                lineWidth: 0.2, 
+                radiusScale: 1, 
+                pointer: {
+                    length: 0.6, 
+                    strokeWidth: 0.04, 
+                    color: '#000000' 
+                },
+                limitMax: false,     
+                limitMin: false,     
+                colorStart: '#FF0000', 
+                colorStop: '#28a745',  
+                strokeColor: '#E0E0E0', 
+                generateGradient: true,
+                highDpiSupport: true,
+                staticZones: [
+                    {strokeStyle: "#dc3545", min: 0, max: 3}, 
+                    {strokeStyle: "#ffc107", min: 3, max: 7}, 
+                    {strokeStyle: "#28a745", min: 7, max: 10} 
+                ]
+            };
+
+            var target = document.getElementById(canvasId); 
+            var gauge = new Gauge(target).setOptions(opts);
+            gauge.maxValue = 10;
+            gauge.setMinValue(0); 
+            gauge.animationSpeed = 32; 
+            gauge.set(score); 
+        }
+
+    
+        {% for result in results %}
+            drawGauge("gauge{{ loop.index }}", {{ result.score }});
+        {% endfor %}
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Screener</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: #007BFF;
+            padding: 15px 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #ddd;
+        }
+
+        /* Center Content */
+        .container {
+            width: 90%;
+            max-width: 700px;
+            text-align: center;
+            background: white;
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            margin: 120px auto 20px;
+        }
+
+        .hero img {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 25px;
+            font-size: 18px;
+            color: white;
+            background-color: #007BFF;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Hide Sections Initially */
+        .page {
+            display: none;
+        }
+
+        /* Show Active Section */
+        .active {
+            display: block;
+        }
+
+        /* Contact Page Styling */
+        .contact-info {
+            text-align: left;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .contact-info strong {
+            color: #007BFF;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('about')">About</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home" class="container page active">
+        <div class="hero">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" alt="Resume Icon">
+            <h1>Welcome to Resume Screener</h1>
+            <p>Our AI-powered tool helps you screen and manage resumes efficiently. Save time and find the best candidates with ease.</p>
+        </div>
+        <a href="/upload" class="cta-button">Upload Resume</a>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="container page">
+        <h1>About Resume Screener</h1>
+        <p>Resume Screener is an advanced AI-driven platform that helps recruiters quickly evaluate and filter resumes based on job descriptions.</p>
+        <p>Our technology uses NLP and machine learning to assess candidate skills, making the hiring process faster and more efficient.</p>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="container page">
+        <h1>Contact Us</h1>
+        <p>Have any questions? Get in touch with us through the following details:</p>
+
+        <div class="contact-info">
+            <p><strong>Email:</strong> support@resumescreener.com</p>
+            <p><strong>Phone:</strong> +1 234 567 890</p>
+            <p><strong>Address:</strong> 123 Tech Street, AI City, 56789</p>
+        </div>
+    </div>
+
+    <!-- JavaScript for Page Switching -->
+    <script>
+        function showPage(pageId) {
+
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show the selected page
+            document.getElementById(pageId).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

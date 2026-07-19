@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resumes</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        label {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-top: 8px;
+        }
+
+        input[type="file"] {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+
+        button {
+            background-color: #28a745;
+            color: white;
+            font-size: 18px;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Upload Resumes</h1>
+        <form method="POST" action="/screen" enctype="multipart/form-data">
+            <label for="career">Select Career:</label>
+            <select name="career" id="career" required>
+                {% for career in careers %}
+                    <option value="{{ career }}">{{ career }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="resumes">Upload Resumes (PDF only):</label>
+            <input type="file" name="resumes" id="resumes" accept=".pdf" multiple required>
+
+            <button type="submit">Screen Resumes</button>
+        </form>
+    </div>
+
+</body>
+</html>
